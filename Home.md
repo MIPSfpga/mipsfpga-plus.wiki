@@ -95,7 +95,7 @@ Some students do not like the complexity of running Mentor ModelSim. For those s
 
 Some FPGA boards have a very limited amount of internal block memory. These boards include Terasic DE0-Nano with Altera Cyclone IV and (not tried) Digilent Nexys 3 with Xilinx Spartan-6. For those boards spending 32 or even 8 kilobytes of block memory on boot/reset sequence is not an option - the design will simply not fit the FPGA. It is possibly, of course, to add an interface to external memory, but there is a simpler software-only solution - <a href="http://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/01_light_sensor/boot.S">a version of of boot code that fits just 1 kilobyte</a>.
 
-The major difference between this small version and the original MFGS version is that small version does not link to C startup code of <a href="https://en.wikipedia.org/wiki/Crt0">ANSI C library crt0</a>. This MIPSfpga+ small boot is based on code, <a href="http://blog.imgtec.com/mips-processors/can-it-run-bsd-the-story-of-a-mips-based-pic32-microcontroller">developed by Serge Vakulenko for RetroBSD</a>.
+The major difference between this small version and the original MFGS version is that small version does not link to C startup code of <a href="https://en.wikipedia.org/wiki/Crt0">ANSI C library crt0</a>. This MIPSfpga+ small boot is based on code, <a href="http://blog.imgtec.com/mips-processors/can-it-run-bsd-the-story-of-a-mips-based-pic32-microcontroller">developed by Serge Vakulenko for LiteBSD</a>.
 
 <h2>2. Fixing AHB-Lite interface</h2>
 
