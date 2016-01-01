@@ -43,3 +43,7 @@
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/Screenshot-2015-10-25-14.15.24.png"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/Screenshot-2015-10-25-14.15.24.png" class="alignnone size-large wp-image-233" /></a>
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/Screenshot-2015-10-25-14.15.33.png"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/Screenshot-2015-10-25-14.15.33.png" class="alignnone size-large wp-image-234" /></a>
+
+Information about GPIO pin assignment:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/08/MIPSfpga-EJTAG-pin-connections.png" rel="attachment wp-att-93"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/08/MIPSfpga-EJTAG-pin-connections.png" alt="MIPSfpga EJTAG pin connections" class="alignnone size-full wp-image-93" /></a>
