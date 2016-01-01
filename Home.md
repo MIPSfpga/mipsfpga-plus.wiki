@@ -1,1 +1,282 @@
-Welcome to the mipsfpga-plus wiki!
+MIPSfpga+ / mipsfpga-plus / MFP is a cleaned-up and improved variant of MIPSfpga-based system defined in MIPSfpga Getting Started package (MFGS). The new features include:
+
+<ol>
+<li>The ability to load a software program using ubiquitous $5 FTDI-based USB-to-UART connector instead of $50 Bus Blaster that is difficult to get in some places of the globe</li>
+<li>The ability to change the clock frequency on the fly from 50 or 25 MHz down to 1 Hz (one cycle a second) to observe the work of CPU in real time, including cache misses and pipeline forwarding</li>
+<li>An example of integration of a light sensor with SPI protocol</li>
+<li>Smaller software initialization sequence that fits in 1 KB instead of 32 KB memory, which allows porting MIPSfpga to a wider selection of FPGA boards, without using external memory</li>
+<li>Miscellaneous fixes like improving AHB-Lite slave to handle narrow uncached writes of sizes 1 or 2-bytes</li>
+</ol>
+
+The hierarchy of synthesizable modules for Digilent Nexys 4 DDR with Xilinx Artix-7 FPGA:
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_full.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_full.png"></a>
+
+The hierarchy of synthesizable modules for Terasic DE0-CV with Altera Cyclone V FPGA:
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_full.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_full.png"></a>
+
+The hierarchy for RTL simulation:
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_full.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_full.png"></a>
+
+MIPSfpga+ currently works on two FPGA boards:
+
+<ol>
+<li><a href="http://store.digilentinc.com/nexys-4-ddr-artix-7-fpga-trainer-board-recommended-for-ece-curriculum/">Digilent Nexys 4 DDR</a> board with Xilinx Artix-7 FPGA. See the Appendix A about how the board is connected with the applicable peripherals.</li>
+<li><a href="http://de0-cv.terasic.com.tw">Terasic DE0-CV</a> with Altera Cyclone V. See the Appendix B about how the board is connected with the applicable peripherals.</li>
+</ol>
+
+There is also one unfinisned port and four planned ports:
+
+<ol>
+<li><a href="http://de0-nano.terasic.com.tw">Terasic DE0-Nano</a> board with Altera Cyclone IV FPGA. This port is implemented but it has some issues with clocking and interfacing to be investigated and fixed. See the Appendix C about how the board is connected with the applicable peripherals.</li>
+<li><a href="http://marsohod.org/plata-marsokhod3">Marsohod 3</a> board with Altera MAX10 FPGA</li>
+<li><a href="http://store.digilentinc.com/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/">Digilent Basys 3</a> with Xilinx Artix-7. MIPSfpga+ is likely to work on this board with no modification except adding Basys 3 wrapper (top-level Verilog and pin constraints).</li>
+<li><a href="http://store.digilentinc.com/arty-board-artix-7-fpga-development-board-for-makers-and-hobbyists/">Digilent Arty</a> with Xilinx Artix-7. MIPSfpga+ is likely to work on this board with no modification except adding the board wrapper (top-level Verilog and pin constraints).</li>
+<li><a href="http://de2-115.terasic.com">Terasic DE2-115</a> with Altera Cyclone IV</li>
+</ol>
+
+The description of MIPSfpga+ starts with the description of a basic system derived from MIPSfpga Getting Started package (later called MFGS), and gradually proceeds by adding more and more components and features. The source code for MIPSfpga+ is located at <a href="http://github.com/MIPSfpga/mipsfpga-plus">http://github.com/MIPSfpga/mipsfpga-plus</a>; this code does not include any source code of MIPS microAptiv UP CPU core from MIPSfpga Getting Started package. A user of MIPSfpga+ is supposed to download Getting Started package version 1.2 from Imagination Technologies web site <a href="http://community.imgtec.com/downloads/mipsfpga-getting-started-version-1-2">http://community.imgtec.com/downloads/mipsfpga-getting-started-version-1-2</a>.
+
+After downloading both MIPSfpga from Imagination site and MIPSfpga+ from GitHub, the user is expected to install MIPSfpga under 64-bit Microsoft Windows (either Windows 7 or Windows 8) by placing MIPSfpga into directory C:\MIPSfpga and MIPSfpga+ into C:\github\mipsfpga_plus. The paths inside MIPSfpga+ synthesis and simulation scripts rely on such installation.
+
+MIPSfpga+ (as well as the original MFGS package) can be also used on a workstation with 32-bit Windows, 32-bit Linux, 64-bit Linux, with or without Windows or Linux virtual machine. It is possible to install MIPSfpga+ in different directories, and use it with a number of Verilog simulators and synthesis tools: Synopsys VCS, Cadence IES, Mentor ModelSim, Icarus Verilog with GTKWave, Xilinx ISim and Vivado, Altera Quartus II, Synopsys Synplify Pro and others. Some usage scenarios require modifying the scripts and adhering to specific versions of EDA and software development tools, for example:
+
+<ul>
+<li>In order to use MIPSfpga or MIPSfpga+ on a workstation with 32-bit Windows, it is necessary to use <a href="https://sourcery.mentor.com/GNUToolchain/subscription3537?lite=MIPS">Mentor Sourcery CodeBench Lite Edition for MIPS ELF</a> instead of <a href="https://community.imgtec.com/developers/mips/tools/codescape-mips-sdk/download-codescape-mips-sdk-essentials/">Imagination Codescape MIPS SDK Essentials</a>. This requires some minimal modifications of certain scripts (changing the program name prefixes).</li>
+<li>In order to use MIPSfpga or MIPSfpga+ with Altera FPGAs on a workstation with 32-bit Windows <i>or</i> 32-Linux, it is necessary to use <a href="http://dl.altera.com/13.1/?edition=web">Altera Quartus II Web Edition version 13.1</a> instead of the latest <a href="http://dl.altera.com/15.1/?edition=lite">version 15.1</a> that does not work on workstations with 32-bit operating systems.</li>
+</ul> 
+
+<h2>1. Basic System</h2>
+
+<h3>1.1. General cleanup</h3>
+
+Before adding any new features, it was necessary to make the original MFGS code more consistent in formatting, make module names more uniform, improve move some registers across hierarchy to avoid separating closely related registers in different modules etc. The resulting MIPSfpga+ basic system had the following structure:
+
+The hierarchy of synthesizable modules for Digilent Nexys 4 DDR with Xilinx Artix-7 FPGA:
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_basic.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_basic.png"></a>
+
+The hierarchy of synthesizable modules for Terasic DE0-CV with Altera Cyclone V FPGA:
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_basic.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_basic.png"></a>
+
+The hierarchy for RTL simulation:
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_basic.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_basic.png"></a>
+
+<h3>1.2. Adding batch files to Makefile</h3>
+
+A standard practice is to use makefiles to run tasks like software build and simulation. However it order to make the first experience with MIPSfpga more digestible and less confusing, a set of batch files with self-descriptive names were introduced in a directory for each software example:
+
+<ul>
+<li><i>00_clean_all.bat</i></li>
+<li><i>01_compile_c_to_assembly.bat</i></li>
+<li><i>02_compile_and_link.bat</i></li>
+<li><i>03_check_program_size.bat</i></li>
+<li><i>04_disassemble.bat</i></li>
+<li><i>05_generate_verilog_readmemh_file.bat</i></li>
+<li><i>06_simulate_with_modelsim.bat</i></li>
+<li><i>07_simulate_with_icarus.bat</i></li>
+<li><i>08_generate_motorola_s_record_file.bat</i></li>
+<li><i>09_upload_to_xilinx_board_using_bus_blaster.bat</i></li>
+<li><i>10_upload_to_altera_board_using_bus_blaster.bat</i></li>
+<li><i>11_check_which_com_port_is_used.bat</i></li>
+<li><i>12_upload_to_the_board_using_uart.bat</i></li>
+</ul>
+
+Some students do not like the complexity of running Mentor ModelSim. For those students two shortcuts were added:
+
+<ul>
+<li>Two scripts (batch file and ModelSim Tcl script) that run ModelSim automatically and display the resulting waveforms - <i>06_simulate_with_modelsim.bat</i> and <i>modelsim_script.tcl</i></li>
+<li>A script that runs free (but slow) Icarus Verilog and displays the resulting waveforms using GTKwave VCD viewer - <i>07_simulate_with_icarus.bat</i></li>
+</ul>
+
+<h3>1.3. A compact software boot sequence</h3>
+
+Some FPGA boards have a very limited amount of internal block memory. These boards include Terasic DE0-Nano with Altera Cyclone IV and (not tried) Digilent Nexys 3 with Xilinx Spartan-6. For those boards spending 32 or even 8 kilobytes of block memory on boot/reset sequence is not an option - the design will simply not fit the FPGA. It is possibly, of course, to add an interface to external memory, but there is a simpler software-only solution - <a href="http://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/01_light_sensor/boot.S">a version of of boot code that fits just 1 kilobyte</a>.
+
+The major difference between this small version and the original MFGS version is that small version does not link to C startup code of <a href="https://en.wikipedia.org/wiki/Crt0">ANSI C library crt0</a>. This MIPSfpga+ small boot is based on code, <a href="http://blog.imgtec.com/mips-processors/can-it-run-bsd-the-story-of-a-mips-based-pic32-microcontroller">developed by Serge Vakulenko for RetroBSD</a>.
+
+<h2>2. Fixing AHB-Lite interface</h2>
+
+<h3>2.1. Synthesis</h3>
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support.png"></a>
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support.png"></a>
+
+The original MFGS memory slave did not not handle AHB-Lite transactions resulting from narrow uncached writes of sizes 1 or 2-bytes. MIPSfpga+ fixes it by splitting each 4 byte word-wide memory into four 1-byte-wide memories and forming a proper mask based on AHB-Lite transaction size and alignment. 
+
+The original RAM instantiation in AHB-Lite slave:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-21.20.36.png" rel="attachment wp-att-638"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-21.20.36.png" class="alignnone size-full wp-image-638" /></a>
+
+The instantiations of for RAMs and forming mask in the improved AHB-Lite slave:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-21.21.12.png" rel="attachment wp-att-639"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-21.21.12.png" class="alignnone size-large wp-image-639" /></a>
+
+This functionality during synthesis can be turned off by defining a macro <i>MFP_USE_WORD_MEMORY</i>.
+
+<h3>2.2. Remaining need for two fixes in simulation</h3>
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench__narrow_write_support.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench__narrow_write_support.png"></a>
+
+The simulation (unlike synthesis) is always run in <i>MFP_USE_WORD_MEMORY</i> mode. The original MFGS package prepared the HEX file to load into ModelSim for simulation using <i>objdump</i> utility in combination with some long-running Windows-only script. The HEX file in MIPSfpga+ is generated using a more standard way, buy using <i>objcopy</i> utility with an option "-O verilog":
+
+<pre>
+mips-mti-elf-objcopy program.elf -O verilog program.hex
+</pre>
+
+Unfortunately <i>objcopy</i> produces files with virtual addresses; they are now converted into physical addresses manually, by editing two numbers in HEX file. This has to be fixed (by two substitutions using <i>sed</i> under Linux or its equivalent under Windows).
+
+In order to load the file created with <i>objcopy</i> into 4-byte-wide ram register array, the following code is used. It has to be improved for non-<i>MFP_USE_WORD_MEMORY</i> mode:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" rel="attachment wp-att-640"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" class="alignnone size-large wp-image-640" /></a> 
+
+<h2>3. Light sensor integration </h2>
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor.png"></a>
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor.png"></a>
+
+<a href="https://digilentinc.com/Products/Detail.cfm?NavPath=2,401,1190&Prod=PMOD-ALS">Digilent PmodALS - Ambient Light Sensor</a> is inexpensive peripheral with simple version of SPI protocol. The original MIPSfpga Fundamental package demonstrates SPI protocol using LCD display peripheral as an example. Using Digilent Light sensor for the labs is a nice alternative: since the students already experienced an output device (7-segment display), they may want to add an input device (light sensor) and make a useful system that inputs data from the sensor and shows it on 7-segment indicator.
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121450.jpg" rel="attachment wp-att-168"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121450.jpg" class="alignnone size-full wp-image-168" /></a>
+
+The version of <a href="https://reference.digilentinc.com/pmod:communication_protocols:spi">SPI protocol</a> used by the light sensor is very simple, it is described in just two paragraphs in Digilent documentation:
+
+<a href="http://digilentinc.com/Data/Products/PMOD-ALS/PmodALS_RM.pdf">http://digilentinc.com/Data/Products/PMOD-ALS/PmodALS_RM.pdf</a>
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.44.55.png" rel="attachment wp-att-643"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.44.55.png" class="alignnone size-full wp-image-643" /></a>
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.45.24.png" rel="attachment wp-att-644"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.45.24.png" class="alignnone size-large wp-image-644" /></a>
+
+The code needed to get data from the sensor is correspondingly also very simple:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-23.21.15.png" rel="attachment wp-att-383"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-23.21.15.png" class="alignnone size-full wp-image-383" /></a>
+
+Adding the sensor to the basic MIPSfpga+ system can be converted into an exercise / student lab in a fashion similar to Lab 8 in MIPSfpga Fundamentals. The students would be required to create the module above, instantiate it in some reasonable place in MIPSfpga+ basic system, and modify GPIO slave to map the sensor's output to some software memory address.
+
+<h2>4. A hardware-only solution that loads programs into the synthesized system via UART</h2>
+
+The original MIPSfpga Getting Started package (MFGS) allowed two ways of loading a software program into the memory of a synthesized MIPSfpga-based system. One way is to hardcode the program during RTL synthesis using Xilinx Vivado or Altera Quertus II. Another way is load the program using <a href="http://blog.imgtec.com/mips-processors/bus-blaster-v3c-is-an-affordable-debug-probe-for-mips-cpus">Bus Blaster debug probe in combination with OpenOCD software</a>. The developers can buy such probes in places like <a href="http://www.seeedstudio.com/depot/Bus-Blaster-V3c-for-MIPS-Kit-p-2258.html">SeeedStudio</a> for $43.95.
+
+Unfortunately Bus Blaster / OpenOCD solution is relatively new and has a history of driver conflicts under some operating systems. Besides it is difficult to buy it in some places of the globe.
+
+MIPSfpga+ introduces a third, alternative way to load the program, using easy to find FTDI-based USB-to-UART connectors that cost less than $5 (in fact <a href="http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20151231000536&SearchText=FT232RL+FTDI+USB">less than $2 on AliExpress</a>). MIPSfpga+ UART loader, or simply serial loader, also avoids any software driver conflict by putting all the functionality (UART communication, file parsing and filling the memory) into hardware.
+
+<h3>4.1. Hardware compatible with serial loader</h3>
+
+A picture of Bus Blaster:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121503.jpg" rel="attachment wp-att-169"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121503.jpg" class="alignnone size-full wp-image-169" /></a>
+
+A picture of FTDI-based USB-to-UART connector:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121521.jpg" rel="attachment wp-att-170"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121521.jpg" class="alignnone size-full wp-image-170" /></a>
+
+Serial loader loader is also compatible with <a href="http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20151231182357&SearchText=PL2303TA+cable">PL2303TA USB TTL to RS232 Converter Serial Cable module for win XP/VISTA/7/8/8.1</a>. This cable is convenient to connect PC to Terasic/Altera boards with male GPIO pins, notably Terasic DE0-Nano. There is another, alternative cable, based on <a href="http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20151231182718&SearchText=PL2303HX">PL2303HX chip</a> however this cable has more compatibility problems with Windows 8.x and we recommend to use cables based on PL2303TA instead.
+
+A picture of connecting Terasic DE0-Nano board to PC using PL2303TA USB TTL to RS232 Converter Serial Cable:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/IMG_0099.jpg" rel="attachment wp-att-182"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/IMG_0099.jpg" class="alignnone size-full wp-image-182" /></a>
+
+<h3>4.2. Module hierarchy with serial loader</h3>
+
+Four new modules: <i>mfp_ahb_lite_matrix_with_loader</i> takes the place of <i>mfp_ahb_lite_matrix</i> from earlier hierarchy. <i>mfp_ahb_lite_matrix_with_loader</i> wraps previous <i>mfp_ahb_lite_matrix</i> together with three pieces of new functionality - <i>mfp_uart_receiver</i>, <i>mfp_srec_parser</i> and <i>mfp_srec_parser_to_ahb_lite_bridge</i>.
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader.png"></a>
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader.png"></a>
+
+<h4>4.2.1. <i>mfp_uart_receiver</i></h4>
+
+<i>mfp_uart_receiver</i> receives data serially from UART RX pin and outputs 8-bit bytes when data is ready. It assumes a simple version of <a href="https://reference.digilentinc.com/pmod:communication_protocols:uart">UART protocol</a>, without control signals, and with one start bit. The baud rate and the expected main clock rate is hardcoded. The module contains a state machine that waits for a negative edge (detecting a start bit) and samples data bits by counting clock cycles. Since the width of each symbol is quite big 50,000,000 Hz / 115,200 baud = 434 clock cycles (or 217 for 25 MHz), this method of getting the data is quite reliable:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.41.49.png" rel="attachment wp-att-673"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.41.49.png" class="alignnone size-full wp-image-673" /></a>
+
+<h4>4.2.2. <i>srec_parser<i></h4>
+
+<i>srec_parser<i> received data from <i>mfp_uart_receiver</i> and parses them as text in Motorola S-record file format. During parsing the state machine inside <i>srec_parser<i> forms the transactions to the memory of MIPSfpga+ synthesized system, filling the memory with specified bytes at specified locations:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.42.17.png" rel="attachment wp-att-674"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.42.17.png" class="alignnone size-large wp-image-674" /></a>
+
+Here is <a href="https://en.wikipedia.org/wiki/SREC_(file_format)">the description of Motorola S-record format from Wikipedia</a>:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/11/Motorola_SREC_Chart.png" rel="attachment wp-att-366"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/11/Motorola_SREC_Chart-1024x705.png" class="alignnone size-large wp-image-366" /></a>
+
+Text in Motorola S-record format produced by the standard GCC toolchain utility <i>objcopy</i> from ELF file:
+
+<pre>
+mips-mti-elf-objcopy program.elf -O srec program.rec
+</pre>
+
+No specialized software is required to send this file from PC to MIPSfpga+, user just has to run the following three commands ("21" is an example number assigned by Windows to virtual COM port in USB, it should be tuned by each user according to his Windows device manager):
+
+<pre>
+set a=21
+mode com%a% baud=115200 parity=n data=8 stop=1 to=off xon=off odsr=off octs=off dtr=off rts=off idsr=off type FPGA_Ram.rec >\.\COM%a%
+<pre>
+
+The same approach theoretically can be used with PC running Linux, just the commands are different (this was not tried yet):
+
+<pre>
+stty -F /dev/ttyUSB0 raw 115200
+cat srec program.rec > /dev/ttyUSB0
+</pre>
+
+A user doing this should be included in <i>dialout</i> group.
+
+<h4>4.2.3. <i>mfp_srec_parser_to_ahb_lite_bridge<i></h4>
+
+<i>mfp_srec_parser_to_ahb_lite_bridge</i> is a glue between <i>srec_parser<i> and AHB-Lite bus. It also edits the addresses, converting virtual addresses into physical according to the rules of fixed mapping (see MIPS microAptiv UP core software documentation):
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" rel="attachment wp-att-675"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" class="alignnone size-large wp-image-675" /></a>
+
+<h4>4.3. Miscellaneous</h4>
+
+The output of <i>srec_parser<i>, a signal called <i>in_progres</i> is used as a reset for microAptiv UP processor core. It means that while the serial loader fills the memory with S-record file data, the processor is not accessing the memory. Once <i>srec_parser<i> gets the termination record (S7), the core wakes up and starts to fetch the program from the newly filled memory.
+
+The serial loader mechanism does not disable interfacing with regular Bus Blaster / Open OCD. Both ways of loading programs, serial loader and Bus Blaster, can be used without re-synthesizing the system.
+
+A major disadvantage of loading the program through serial loader is that you cannot debug the software this way. To use a debugger like gdb, you still need BusBlaster.
+
+
+
+How to synthesize mipsfpga-plus for Terasic DE0-CV board:
+
+Unzip MIPSfpga to C:\MIPSfpga
+
+Get mipsfpgfa-plus into C:\github\mipsfpga-plus
+
+cd C:\github\mipsfpga-plus\boards\de0_cv
+
+make_project.bat
+
+Run Altera Quartus II
+
+Open project C:\github\mipsfpga-plus\boards\de0_cv\project\de0_cv.qpf
+
+Analyze/Synthesize/Place&Route/Assemble
+
+Open Device / Hardware Setup / ByteBlaster / Set file / ouput_files / de0_cv.sof / Start
+
+
+
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" rel="attachment wp-att-371"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" class="alignnone size-full wp-image-371" /></a>
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/08/pmod_connector_for_digilent_boards.png" rel="attachment wp-att-94"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/08/pmod_connector_for_digilent_boards.png" alt="PMOD connector for Digilent boards" class="alignnone size-full wp-image-94" /></a>
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/08/MIPSfpga-EJTAG-pin-connections.png" rel="attachment wp-att-93"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/08/MIPSfpga-EJTAG-pin-connections.png" alt="MIPSfpga EJTAG pin connections" class="alignnone size-full wp-image-93" /></a>
+
+
+
+
+
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.png"></a>
+
+<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader__switchable_clock.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader__switchable_clock.png"></a>
