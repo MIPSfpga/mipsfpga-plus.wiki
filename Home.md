@@ -189,9 +189,9 @@ Four new modules: <i>mfp_ahb_lite_matrix_with_loader</i> takes the place of <i>m
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.41.49.png" rel="attachment wp-att-673"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.41.49.png" class="alignnone size-full wp-image-673" /></a>
 
-<h4>4.2.2. <i>srec_parser<i></h4>
+<h4>4.2.2. <i>srec_parser</i></h4>
 
-<i>srec_parser<i> received data from <i>mfp_uart_receiver</i> and parses them as text in Motorola S-record file format. During parsing the state machine inside <i>srec_parser<i> forms the transactions to the memory of MIPSfpga+ synthesized system, filling the memory with specified bytes at specified locations:
+<i>srec_parser</i> received data from <i>mfp_uart_receiver</i> and parses them as text in Motorola S-record file format. During parsing the state machine inside <i>srec_parser</i> forms the transactions to the memory of MIPSfpga+ synthesized system, filling the memory with specified bytes at specified locations:
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.42.17.png" rel="attachment wp-att-674"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.42.17.png" class="alignnone size-large wp-image-674" /></a>
 
@@ -221,7 +221,7 @@ cat srec program.rec > /dev/ttyUSB0
 
 A user doing this should be included in <i>dialout</i> group.
 
-<h4>4.2.3. <i>mfp_srec_parser_to_ahb_lite_bridge<i></h4>
+<h4>4.2.3. <i>mfp_srec_parser_to_ahb_lite_bridge</i></h4>
 
 <i>mfp_srec_parser_to_ahb_lite_bridge</i> is a glue between <i>srec_parser<i> and AHB-Lite bus. It also edits the addresses, converting virtual addresses into physical according to the rules of fixed mapping (see MIPS microAptiv UP core software documentation):
 
