@@ -223,13 +223,13 @@ A user doing this should be included in <i>dialout</i> group.
 
 <h4>4.2.3. <i>mfp_srec_parser_to_ahb_lite_bridge</i></h4>
 
-<i>mfp_srec_parser_to_ahb_lite_bridge</i> is a glue between <i>srec_parser<i> and AHB-Lite bus. It also edits the addresses, converting virtual addresses into physical according to the rules of fixed mapping (see MIPS microAptiv UP core software documentation):
+<i>mfp_srec_parser_to_ahb_lite_bridge</i> is a glue between <i>srec_parser</i> and AHB-Lite bus. It also edits the addresses, converting virtual addresses into physical according to the rules of fixed mapping (see MIPS microAptiv UP core software documentation):
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" rel="attachment wp-att-675"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" class="alignnone size-large wp-image-675" /></a>
 
 <h3>4.3. Miscellaneous</h3>
 
-The output of <i>srec_parser</i>, a signal called <i>in_progres</i> is used as a reset for microAptiv UP processor core. It means that while the serial loader fills the memory with S-record file data, the processor is not accessing the memory. Once <i>srec_parser<i> gets the termination record (S7), the core wakes up and starts to fetch the program from the newly filled memory.
+The output of <i>srec_parser</i>, a signal called <i>in_progres</i> is used as a reset for microAptiv UP processor core. It means that while the serial loader fills the memory with S-record file data, the processor is not accessing the memory. Once <i>srec_parser</i> gets the termination record (S7), the core wakes up and starts to fetch the program from the newly filled memory.
 
 The serial loader mechanism does not disable interfacing with regular Bus Blaster / Open OCD. Both ways of loading programs, serial loader and Bus Blaster, can be used without re-synthesizing the system.
 
