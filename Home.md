@@ -282,7 +282,21 @@ Note that such demos are very sensitive to compiler optimizations, so the code s
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" rel="attachment wp-att-371"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" class="alignnone size-full wp-image-371" /></a>
 
 
-<h2>Useful links:</h2>
+<h2>6. Contributors to MIPSfpga+</h2>
+
+MIPSfpga+ is based on MIPSfpga Getting Started. The contributors to MIPSfpga Getting Started are listed in MIPSfpga Getting Started presentation inside the package. The contributors to MIPSfpga+ itself include:
+
+<ul>
+<li>Yuri Panchul (most of coding)</li>
+<li>Alex Belits (board bringup, UART debug)</li>
+<li>Anonymous (board and Bus Blaster bringup)</li>
+<li>Ilya Neganov (clocking)</li>
+<li>Christos Sakellariou (clocking)</li>
+<li>Serge Vakulenko (boot / reset sequence)</li>
+<li>Members of <a href="https://groups.google.com/forum/#!forum/mipsfpga">MIPSfpga</a> and <a href="https://groups.google.com/forum/#!forum/silicon-russia">Silicon Russia</a> Google groups</li>
+</ul>
+
+<h2>7. Useful links:</h2>
 
 <a href="http://blog.imgtec.com/mips-processors/mipsfpga-opens-up-the-mips-architecture-to-universities-worldwide">MIPSfpga programme opens up the MIPS architecture to universities worldwide</a>
 
