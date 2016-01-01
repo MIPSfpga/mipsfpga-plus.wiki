@@ -14,10 +14,6 @@ The hierarchy of synthesizable modules for Digilent Nexys 4 DDR with Xilinx Arti
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_full.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_full.png"></a>
 
-The hierarchy of synthesizable modules for Terasic DE0-CV with Altera Cyclone V FPGA:
-
-<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_full.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_full.png"></a>
-
 The hierarchy for RTL simulation:
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_full.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_full.png"></a>
@@ -64,10 +60,6 @@ The hierarchy of synthesizable modules for Digilent Nexys 4 DDR with Xilinx Arti
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_basic.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr_basic.png"></a>
 
-The hierarchy of synthesizable modules for Terasic DE0-CV with Altera Cyclone V FPGA:
-
-<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_basic.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv_basic.png"></a>
-
 The hierarchy for RTL simulation:
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_basic.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench_basic.png"></a>
@@ -111,8 +103,6 @@ The major difference between this small version and the original MFGS version is
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support.png"></a>
 
-<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support.png"></a>
-
 The original MFGS memory slave did not not handle AHB-Lite transactions resulting from narrow uncached writes of sizes 1 or 2-bytes. MIPSfpga+ fixes it by splitting each 4 byte word-wide memory into four 1-byte-wide memories and forming a proper mask based on AHB-Lite transaction size and alignment. 
 
 The original RAM instantiation in AHB-Lite slave:
@@ -144,8 +134,6 @@ In order to load the file created with <i>objcopy</i> into 4-byte-wide ram regis
 <h2>3. Light sensor integration </h2>
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor.png"></a>
-
-<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor.png"></a>
 
 <a href="https://digilentinc.com/Products/Detail.cfm?NavPath=2,401,1190&Prod=PMOD-ALS">Digilent PmodALS - Ambient Light Sensor</a> is inexpensive peripheral with simple version of SPI protocol. The original MIPSfpga Fundamental package demonstrates SPI protocol using LCD display peripheral as an example. Using Digilent Light sensor for the labs is a nice alternative: since the students already experienced an output device (7-segment display), they may want to add an input device (light sensor) and make a useful system that inputs data from the sensor and shows it on 7-segment indicator.
 
@@ -194,8 +182,6 @@ A picture of connecting Terasic DE0-Nano board to PC using PL2303TA USB TTL to R
 Four new modules: <i>mfp_ahb_lite_matrix_with_loader</i> takes the place of <i>mfp_ahb_lite_matrix</i> from earlier hierarchy. <i>mfp_ahb_lite_matrix_with_loader</i> wraps previous <i>mfp_ahb_lite_matrix</i> together with three pieces of new functionality - <i>mfp_uart_receiver</i>, <i>mfp_srec_parser</i> and <i>mfp_srec_parser_to_ahb_lite_bridge</i>.
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader.png"></a>
-
-<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader.png"></a>
 
 <h4>4.2.1. <i>mfp_uart_receiver</i></h4>
 
@@ -254,8 +240,6 @@ A major disadvantage of loading the program through serial loader is that you ca
 Switchable clock is a feature of MIPSfpga that enables the whole new category of student labs. A student can run the processor with its usual multi megahertz frequency and then switch it to a few clocks per second and observe how it works live. A typical usage is to connect to external LEDs the CPU signals that control cache evictions or pipeline forwarding and observe the LED patterns when running different sequence of code.
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.png"></a>
-
-<a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader__switchable_clock.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader__switchable_clock.png"></a>
 
 <h3>5.1. Switchable clock implementation</h3>
 
