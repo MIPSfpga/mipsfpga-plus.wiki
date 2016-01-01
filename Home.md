@@ -1,3 +1,5 @@
+<h1>MIPSfpga+ allows loading programs via UART and has a switchable clock</h1>
+
 MIPSfpga+ / mipsfpga-plus / MFP is a cleaned-up and improved variant of <a href="http://www.eetimes.com/author.asp?section_id=36&doc_id=1327535">MIPSfpga</a>-based system defined in MIPSfpga Getting Started package (MFGS). The new features include:
 
 <ol>
