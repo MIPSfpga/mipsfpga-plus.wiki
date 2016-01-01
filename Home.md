@@ -241,7 +241,7 @@ A user doing this should be included in <i>dialout</i> group.
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" rel="attachment wp-att-675"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" class="alignnone size-large wp-image-675" /></a>
 
-<h3>4.3. Miscellaneous</h4>
+<h3>4.3. Miscellaneous</h3>
 
 The output of <i>srec_parser</i>, a signal called <i>in_progres</i> is used as a reset for microAptiv UP processor core. It means that while the serial loader fills the memory with S-record file data, the processor is not accessing the memory. Once <i>srec_parser<i> gets the termination record (S7), the core wakes up and starts to fetch the program from the newly filled memory.
 
@@ -299,6 +299,8 @@ Note that such demos are very sensitive to compiler optimizations, so the code s
 
 
 <h2>Useful links:</h2>
+
+<a href="http://blog.imgtec.com/mips-processors/mipsfpga-opens-up-the-mips-architecture-to-universities-worldwide">MIPSfpga programme opens up the MIPS architecture to universities worldwide</a>
 
 <a href="http://github.com/MIPSfpga/mipsfpga-plus/wiki/Connecting-the-parts-and-running-the-synthesis-for-Digilent-Nexys-4-DDR-board-with-Xilinx-Artix-7-FPGA">Connecting the parts and running the synthesis for Digilent Nexys 4 DDR board with Xilinx Artix 7 FPGA</a>
 
