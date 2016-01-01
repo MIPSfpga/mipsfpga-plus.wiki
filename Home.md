@@ -1,10 +1,8 @@
-<h1>MIPSfpga+ allows loading programs via UART and has a switchable clock</h1>
-
-MIPSfpga+ / mipsfpga-plus / MFP is a cleaned-up and improved variant of MIPSfpga-based system defined in MIPSfpga Getting Started package (MFGS). The new features include:
+MIPSfpga+ / mipsfpga-plus / MFP is a cleaned-up and improved variant of <a href="http://www.eetimes.com/author.asp?section_id=36&doc_id=1327535">MIPSfpga</a>-based system defined in MIPSfpga Getting Started package (MFGS). The new features include:
 
 <ol>
-<li>The ability to load a software program using ubiquitous $5 FTDI-based USB-to-UART connector instead of $50 Bus Blaster that is difficult to get in some places of the globe</li>
-<li>The ability to change the clock frequency on the fly from 50 or 25 MHz down to 1 Hz (one cycle a second) to observe the work of CPU in real time, including cache misses and pipeline forwarding</li>
+<li>The ability to load a software program (into a synthesized system) using ubiquitous $5 FTDI-based USB-to-UART connector instead of $50 Bus Blaster that is difficult to get in some places of the globe</li>
+<li>The ability to change the clock frequency on the fly from 50 or 25 MHz down to 12 Hz and 0.75 Hz (less than one cycle a second) to observe the work of CPU in real time, including cache misses and pipeline forwarding</li>
 <li>An example of integration of a light sensor with SPI protocol</li>
 <li>Smaller software initialization sequence that fits in 1 KB instead of 32 KB memory, which allows porting MIPSfpga to a wider selection of FPGA boards, without using external memory</li>
 <li>Miscellaneous fixes like improving AHB-Lite slave to handle narrow uncached writes of sizes 1 or 2-bytes</li>
@@ -48,7 +46,11 @@ MIPSfpga+ (as well as the original MFGS package) can be also used on a workstati
 <ul>
 <li>In order to use MIPSfpga or MIPSfpga+ on a workstation with 32-bit Windows, it is necessary to use <a href="https://sourcery.mentor.com/GNUToolchain/subscription3537?lite=MIPS">Mentor Sourcery CodeBench Lite Edition for MIPS ELF</a> instead of <a href="https://community.imgtec.com/developers/mips/tools/codescape-mips-sdk/download-codescape-mips-sdk-essentials/">Imagination Codescape MIPS SDK Essentials</a>. This requires some minimal modifications of certain scripts (changing the program name prefixes).</li>
 <li>In order to use MIPSfpga or MIPSfpga+ with Altera FPGAs on a workstation with 32-bit Windows <i>or</i> 32-Linux, it is necessary to use <a href="http://dl.altera.com/13.1/?edition=web">Altera Quartus II Web Edition version 13.1</a> instead of the latest <a href="http://dl.altera.com/15.1/?edition=lite">version 15.1</a> that does not work on workstations with 32-bit operating systems.</li>
-</ul> 
+</ul>
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_nexys4_ddr_for_seminars_in_russia_20151021_011050.jpg" rel="attachment wp-att-193"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_nexys4_ddr_for_seminars_in_russia_20151021_011050.jpg" class="alignnone size-full wp-image-193" /></a>
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_114528.jpg" rel="attachment wp-att-164"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_114528.jpg" class="alignnone size-full wp-image-164" /></a>
 
 <h2>1. Basic System</h2>
 
@@ -220,7 +222,7 @@ No specialized software is required to send this file from PC to MIPSfpga+, user
 <pre>
 set a=21
 mode com%a% baud=115200 parity=n data=8 stop=1 to=off xon=off odsr=off octs=off dtr=off rts=off idsr=off type FPGA_Ram.rec >\.\COM%a%
-<pre>
+</pre>
 
 The same approach theoretically can be used with PC running Linux, just the commands are different (this was not tried yet):
 
@@ -237,48 +239,71 @@ A user doing this should be included in <i>dialout</i> group.
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" rel="attachment wp-att-675"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-18.43.08.png" class="alignnone size-large wp-image-675" /></a>
 
-<h4>4.3. Miscellaneous</h4>
+<h3>4.3. Miscellaneous</h4>
 
-The output of <i>srec_parser<i>, a signal called <i>in_progres</i> is used as a reset for microAptiv UP processor core. It means that while the serial loader fills the memory with S-record file data, the processor is not accessing the memory. Once <i>srec_parser<i> gets the termination record (S7), the core wakes up and starts to fetch the program from the newly filled memory.
+The output of <i>srec_parser</i>, a signal called <i>in_progres</i> is used as a reset for microAptiv UP processor core. It means that while the serial loader fills the memory with S-record file data, the processor is not accessing the memory. Once <i>srec_parser<i> gets the termination record (S7), the core wakes up and starts to fetch the program from the newly filled memory.
 
 The serial loader mechanism does not disable interfacing with regular Bus Blaster / Open OCD. Both ways of loading programs, serial loader and Bus Blaster, can be used without re-synthesizing the system.
 
 A major disadvantage of loading the program through serial loader is that you cannot debug the software this way. To use a debugger like gdb, you still need BusBlaster.
 
+<h2>5. Switchable clock down to less than one cycle a second</h2>
 
-
-How to synthesize mipsfpga-plus for Terasic DE0-CV board:
-
-Unzip MIPSfpga to C:\MIPSfpga
-
-Get mipsfpgfa-plus into C:\github\mipsfpga-plus
-
-cd C:\github\mipsfpga-plus\boards\de0_cv
-
-make_project.bat
-
-Run Altera Quartus II
-
-Open project C:\github\mipsfpga-plus\boards\de0_cv\project\de0_cv.qpf
-
-Analyze/Synthesize/Place&Route/Assemble
-
-Open Device / Hardware Setup / ByteBlaster / Set file / ouput_files / de0_cv.sof / Start
-
-
-
-
-<a href="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" rel="attachment wp-att-371"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" class="alignnone size-full wp-image-371" /></a>
-
-<a href="http://www.silicon-russia.com/wp-content/uploads/2015/08/pmod_connector_for_digilent_boards.png" rel="attachment wp-att-94"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/08/pmod_connector_for_digilent_boards.png" alt="PMOD connector for Digilent boards" class="alignnone size-full wp-image-94" /></a>
-
-<a href="http://www.silicon-russia.com/wp-content/uploads/2015/08/MIPSfpga-EJTAG-pin-connections.png" rel="attachment wp-att-93"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/08/MIPSfpga-EJTAG-pin-connections.png" alt="MIPSfpga EJTAG pin connections" class="alignnone size-full wp-image-93" /></a>
-
-
-
-
-
+Switchable clock is a feature of MIPSfpga that enables the whole new category of student labs. A student can run the processor with its usual multi megahertz frequency and then switch it to a few clocks per second and observe how it works live. A typical usage is to connect to external LEDs the CPU signals that control cache evictions or pipeline forwarding and observe the LED patterns when running different sequence of code.
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.png"></a>
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader__switchable_clock.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_de0_cv__narrow_write_support__light_sensor__serial_loader__switchable_clock.png"></a>
+
+<h3>5.1. Switchable clock implementation</h3>
+
+A few words about MIPS microAptiv UP frequencies.
+
+When implemented in ASIC using 28 nm technology, MIPS microAptiv UP can run up to 500 MHz; when implemented using 65 nm - more than 300 MHz.
+
+When MIPS microAptiv UP is synthesized for FPGA, the frequency is much lower - around 50-60 MHz, both for Xilinx and Altera.
+
+The introductory student boards tested for MIPSfpga all have clock generators able to generate a clock signal with the frequency of 50-100 MHz. This frequency can be increased or decreased using phase-locked loop (PLL). Unfortunately, PLL cannot be used to lower the frequency below approximately 100 KHz. In order to lower the frequency even further, other methods have to be used.
+
+Altera has a special macro for such situation called <i>ALTCLKCTLR</i>, but for some reason it did not work. As a result, the switchable clock got implemented using a combination of a counter and a global buffer (Xilinx macro <i>BUFG</i> and Altera macro <i>global</i>).
+
+The frequency is controlled by two switches. Switches also have to be debounced.
+
+This is how switchable clock is instantiated for Xilinx:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-23.10.58.png" rel="attachment wp-att-681"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-23.10.58.png" class="alignnone size-full wp-image-681" /></a>
+
+This is how switchable clock is instantiated for Xilinx:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-23.11.35.png" rel="attachment wp-att-682"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-23.11.35.png" class="alignnone size-large wp-image-682" /></a>
+
+The modules with a counter:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-23.13.22.png" rel="attachment wp-att-683"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/01/Screenshot-2015-12-31-23.13.22.png" class="alignnone size-large wp-image-683" /></a>
+
+The whole thing also requires adding appropriate constrains. It is possible these constraints are not perfect right now and require more work. Incomplete constraints may be the reason switchable clock works well on Nexys 4 DDR and Terasic DE0-CV, but fails on some systems with Terasic DE0-Nano.
+
+<h3>5.2. An example of student experiment: switchable clock enables to directly observe CPU cache in action</h3>
+
+Switchable clock allows to show the internals of the processor to the students live. Here is an example: a signal that indicates cache eviction is connected to an external LED. Now it is possible to observe cache misses when a program fills a two-dimensional array. This example can be run twice: when the array is filled by columns and when the array is filled by rows. These runs generate different patters of LED blinking.
+
+Specifically, since cache line of MIPS microAptiv UP has size of four words, the following pattern appear when filling the array column after column: miss hit hit hit miss hit hit hit ... When the array is filled row by row, the observed pattern is different: miss miss miss ... 8 times ... miss hit hit hit ... 24 times ...  
+
+To run the demonstration program below, a user has to start with fast clock, go through the initialization sequence with switch 2 off, then switch the clock from 25 MHz to 12 Hz, turn switch 2 on and observe the pattern. After that a user has to modify the program, compile and load it to the board, and run the whole thing again.
+
+Note that such demos are very sensitive to compiler optimizations, so the code should be kept simple and straightforward, otherwise the compiler moves actions around and the pattern becomes unclear. Also note that the first ~3 cache misses likely result from instruction fetches filling L1 instruction cache, not L1 data cache:
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" rel="attachment wp-att-371"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/11/Screenshot-2015-11-24-21.39.48.png" class="alignnone size-full wp-image-371" /></a>
+
+
+<h2>Useful links:</h2>
+
+<a href="http://github.com/MIPSfpga/mipsfpga-plus/wiki/Connecting-the-parts-and-running-the-synthesis-for-Digilent-Nexys-4-DDR-board-with-Xilinx-Artix-7-FPGA">Connecting the parts and running the synthesis for Digilent Nexys 4 DDR board with Xilinx Artix 7 FPGA</a>
+
+<a href="http://github.com/MIPSfpga/mipsfpga-plus/wiki/Connecting-the-parts-and-running-the-synthesis-for-Terasic-DE0-CV-board-with-Altera-Cyclone-V-FPGA">Connecting the parts and running the synthesis for Terasic DE0 CV board with Altera Cyclone V FPGA</a>
+
+<a href="http://github.com/MIPSfpga/mipsfpga-plus/wiki/Connecting-the-parts-for-Terasic-DE0-Nano-board-with-Altera-Cyclone-IV-FPGA">Connecting the parts for Terasic DE0 Nano board with Altera Cyclone IV FPGA</a>
+
+<a href="http://github.com/MIPSfpga/mipsfpga-plus/wiki/Peripherals-from-Digilent-useful-in-creating-student-labs-using-MIPSfpga">Peripherals from Digilent useful in creating student labs using MIPSfpga</a>
+
+<a href="http://community.imgtec.com/forums/cat/mips-insider/mipsfpga/">MIPSfpga forum on MIPS Insider</a>
