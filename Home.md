@@ -293,6 +293,7 @@ MIPSfpga+ is based on MIPSfpga Getting Started. The contributors to MIPSfpga Get
 <li>Ilya Neganov (clocking)</li>
 <li>Christos Sakellariou (clocking)</li>
 <li>Serge Vakulenko (boot / reset sequence)</li>
+<li>Alexey Frunze (the idea of cache lab)</li>
 <li>Members of <a href="https://groups.google.com/forum/#!forum/mipsfpga">MIPSfpga</a> and <a href="https://groups.google.com/forum/#!forum/silicon-russia">Silicon Russia</a> Google groups</li>
 </ul>
 
