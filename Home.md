@@ -47,7 +47,7 @@ MIPSfpga+ (as well as the original MFGS package) can be also used on a workstati
 <ul>
 <li>In order to use MIPSfpga or MIPSfpga+ on a workstation with 32-bit Windows, it is necessary to use <a href="https://sourcery.mentor.com/GNUToolchain/subscription3537?lite=MIPS">Mentor Sourcery CodeBench Lite Edition for MIPS ELF</a> instead of <a href="https://community.imgtec.com/developers/mips/tools/codescape-mips-sdk/download-codescape-mips-sdk-essentials/">Imagination Codescape MIPS SDK Essentials</a>. This requires some minimal modifications of certain scripts (changing the program name prefixes).</li>
 <li>In order to use MIPSfpga or MIPSfpga+ with Altera FPGAs on a workstation with 32-bit Windows <i>or</i> 32-Linux, it is necessary to use <a href="http://dl.altera.com/13.1/?edition=web">Altera Quartus II Web Edition version 13.1</a> or earlier instead of the latest <a href="http://dl.altera.com/15.1/?edition=lite">version 15.1</a> that does not work on workstations with 32-bit operating systems.</li>
-<li>For older Altera boards, for example Terasic DE1 with Cyclone II FPGA, it is necessary to use <a href="http://dl.altera.com/13.0sp1/?edition=web">Altera Quartus II Web Edition version 13.0 Service Pack 1</a> or earlier.</li>
+<li>For older boards it may be necessary to use older versions of Xilinx and Altera development tools. For example for Terasic DE1 with Altera Cyclone II FPGA, it is necessary to use <a href="http://dl.altera.com/13.0sp1/?edition=web">Altera Quartus II Web Edition version 13.0 Service Pack 1</a> or earlier.</li>
 </ul>
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_nexys4_ddr_for_seminars_in_russia_20151021_011050.jpg" rel="attachment wp-att-193"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_nexys4_ddr_for_seminars_in_russia_20151021_011050.jpg" class="alignnone size-full wp-image-193" /></a>
@@ -119,19 +119,20 @@ The instantiations of for RAMs and forming mask in the improved AHB-Lite slave:
 
 This functionality during synthesis can be turned off by defining a macro <i>MFP_USE_WORD_MEMORY</i>.
 
-<h3>2.2. Remaining need for two fixes in simulation</h3>
+<h3>2.2. Simulation</h3>
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench__narrow_write_support.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench__narrow_write_support.png"></a>
 
-The original MFGS package prepared the HEX file to load into ModelSim for simulation using <i>objdump</i> utility from the standard GCC toolchain, in combination with some long-running Windows-only script specific for MFGS. The HEX file in MIPSfpga+ is generated in a different, faster and somewhat more standard way, using <i>objcopy</i> utility from GCC toolchain with an option "-O verilog", in combination with MIPSfpga+ -specific utility called <a href="https://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/utilities/ad_hoc_program_hex_splitter.c">ad_hoc_program_hex_splitter</a>.:
+The original MFGS package prepared the HEX file to load into ModelSim for simulation using <i>objdump</i> utility from the standard GCC toolchain, in combination with some time-consuming Windows-only script specific for MFGS. The HEX file in MIPSfpga+ is generated in a different, faster and somewhat more standard way, using <i>objcopy</i> utility from GCC toolchain with an option "-O verilog", in combination with MIPSfpga+ -specific utility called <a href="https://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/utilities/ad_hoc_program_hex_splitter.c">ad_hoc_program_hex_splitter</a>.:
 
 <pre>
 mips-mti-elf-objcopy program.elf -O verilog program.hex
+..\utilities\ad_hoc_program_hex_splitter
 </pre>
 
-The utility <a href="https://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/utilities/ad_hoc_program_hex_splitter.c">ad_hoc_program_hex_splitter</a> is necessary because <i>objcopy</i> produces files with virtual addresses; the utility converts them into physical addresses and splits the files into two files that correspond to two physical memory locations - starting from addresses 0x00000000 and 0x1fc00000 correspondingly.
+The utility <a href="https://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/utilities/ad_hoc_program_hex_splitter.c">ad_hoc_program_hex_splitter</a> splits the file <i>program.hex</i> into two files, <i>program_00000000.hex</i> and <i>program_1fc00000.hex</i>, that correspond to two physical memory locations - starting from addresses 0x00000000 and 0x1fc00000 correspondingly. When doing splitting, <i>ad_hoc_program_hex_splitter</i> also converts virtual addresses into byte offsets in the corresponding memories.
 
-In order to load the file created with <i>objcopy</i> into 4-byte-wide ram register array, the following code is used in <i>MFP_USE_WORD_MEMORY</i> mode:
+In order to load the file created with <i>objcopy</i> and <i>ad_hoc_program_hex_splitter</i> into 4-byte-wide ram register array, the following testbench code is used in <i>MFP_USE_WORD_MEMORY</i> and non-<i>MFP_USE_WORD_MEMORY</i> modes:
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" rel="attachment wp-att-640"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" class="alignnone size-large wp-image-640" /></a> 
 
