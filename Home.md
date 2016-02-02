@@ -1,4 +1,6 @@
 <h1>MIPSfpga+ allows loading programs via UART and has a switchable clock</h1>
+Originally published on January 1, 2016
+This revision is from February 1, 2016
 
 MIPSfpga+ / mipsfpga-plus / MFP is a cleaned-up and improved variant of <a href="http://www.eetimes.com/author.asp?section_id=36&doc_id=1327535">MIPSfpga</a>-based system defined in MIPSfpga Getting Started package (MFGS). The new features include:
 
@@ -121,15 +123,15 @@ This functionality during synthesis can be turned off by defining a macro <i>MFP
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench__narrow_write_support.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_mfp_testbench__narrow_write_support.png"></a>
 
-The simulation (unlike synthesis) is always run in <i>MFP_USE_WORD_MEMORY</i> mode. The original MFGS package prepared the HEX file to load into ModelSim for simulation using <i>objdump</i> utility in combination with some long-running Windows-only script. The HEX file in MIPSfpga+ is generated using a more standard way, buy using <i>objcopy</i> utility with an option "-O verilog":
+The original MFGS package prepared the HEX file to load into ModelSim for simulation using <i>objdump</i> utility from the standard GCC toolchain, in combination with some long-running Windows-only script specific for MFGS. The HEX file in MIPSfpga+ is generated in a different, faster and somewhat more standard way, using <i>objcopy</i> utility from GCC toolchain with an option "-O verilog", in combination with MIPSfpga+ -specific utility called <a href="https://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/utilities/ad_hoc_program_hex_splitter.c">ad_hoc_program_hex_splitter</a>.:
 
 <pre>
 mips-mti-elf-objcopy program.elf -O verilog program.hex
 </pre>
 
-Unfortunately <i>objcopy</i> produces files with virtual addresses; they are now converted into physical addresses manually, by editing two numbers in HEX file. This has to be fixed (by two substitutions using <i>sed</i> under Linux or its equivalent under Windows).
+The utility <a href="https://github.com/MIPSfpga/mipsfpga-plus/blob/master/programs/utilities/ad_hoc_program_hex_splitter.c">ad_hoc_program_hex_splitter</a> is necessary because <i>objcopy</i> produces files with virtual addresses; the utility converts them into physical addresses and splits the files into two files that correspond to two physical memory locations - starting from addresses 0x00000000 and 0x1fc00000 correspondingly.
 
-In order to load the file created with <i>objcopy</i> into 4-byte-wide ram register array, the following code is used. It has to be improved for non-<i>MFP_USE_WORD_MEMORY</i> mode:
+In order to load the file created with <i>objcopy</i> into 4-byte-wide ram register array, the following code is used in <i>MFP_USE_WORD_MEMORY</i> mode:
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" rel="attachment wp-att-640"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" class="alignnone size-large wp-image-640" /></a> 
 
