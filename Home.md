@@ -164,7 +164,7 @@ The original MIPSfpga Getting Started package (MFGS) allowed two ways of loading
 
 Unfortunately Bus Blaster / OpenOCD solution is relatively new and has a history of driver conflicts under some operating systems. Besides it is difficult to buy it in some places of the globe.
 
-MIPSfpga+ introduces a third, alternative way to load the program, using easy to find FTDI-based USB-to-UART connectors that cost less than $5 (in fact <a href="http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20151231000536&SearchText=FT232RL+FTDI+USB">less than $2 on AliExpress</a>). MIPSfpga+ UART loader, or simply serial loader, also avoids any software driver conflict by putting all the functionality (UART communication, file parsing and filling the memory) into hardware.
+MIPSfpga+ introduces a third, alternative way to load the program, using through USB-to-UART connection. Some FPGA boards (most notably Digilent Nexys 4 DDR and Basys 3) already have a necessary chip for this interface, other boards can use easy to find FTDI-based USB-to-UART connectors that cost less than $5 (in fact <a href="http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20151231000536&SearchText=FT232RL+FTDI+USB">less than $2 on AliExpress</a>). MIPSfpga+ UART loader, or simply serial loader, also avoids any software driver conflict by putting all the functionality (UART communication, file parsing and filling the memory) into hardware.
 
 <h3>4.1. Hardware compatible with serial loader</h3>
 
@@ -172,7 +172,7 @@ A picture of Bus Blaster:
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121503.jpg" rel="attachment wp-att-169"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121503.jpg" class="alignnone size-full wp-image-169" /></a>
 
-A picture of FTDI-based USB-to-UART connector:
+A picture of FTDI-based USB-to-UART connector. Note that you need to setup 3.3V/5V jumper on this connector into 3.3V position to avoid potential damage to some sensitive FPGAs:
 
 <a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121521.jpg" rel="attachment wp-att-170"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121521.jpg" class="alignnone size-full wp-image-170" /></a>
 
