@@ -134,7 +134,9 @@ The utility <a href="https://github.com/MIPSfpga/mipsfpga-plus/blob/master/progr
 
 In order to load the file created with <i>objcopy</i> and <i>ad_hoc_program_hex_splitter</i> into 4-byte-wide ram register array, the following testbench code is used in <i>MFP_USE_WORD_MEMORY</i> and non-<i>MFP_USE_WORD_MEMORY</i> modes:
 
-<a href="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" rel="attachment wp-att-640"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/12/Screenshot-2015-12-30-22.07.14.png" class="alignnone size-large wp-image-640" /></a> 
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/02/Screenshot-2016-02-02-23.30.05.png" rel="attachment wp-att-750"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/02/Screenshot-2016-02-02-23.30.05.png" class="alignnone size-full wp-image-750" /></a>
+
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/02/Screenshot-2016-02-02-23.30.23.png" rel="attachment wp-att-751"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/02/Screenshot-2016-02-02-23.30.23.png"  class="alignnone size-full wp-image-751" /></a>
 
 <h2>3. Light sensor integration </h2>
 
@@ -174,7 +176,7 @@ A picture of Bus Blaster:
 
 A picture of FTDI-based USB-to-UART connector. Note that you need to setup 3.3V/5V jumper on this connector into 3.3V position to avoid potential damage to some sensitive FPGAs:
 
-<a href="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121521.jpg" rel="attachment wp-att-170"><img src="http://www.silicon-russia.com/wp-content/uploads/2015/10/mipsfpga_setup_on_de0_cv_for_seminars_in_russia_20151018_121521.jpg" class="alignnone size-full wp-image-170" /></a>
+<a href="http://www.silicon-russia.com/wp-content/uploads/2016/02/IMG_1423.jpg" rel="attachment wp-att-752"><img src="http://www.silicon-russia.com/wp-content/uploads/2016/02/IMG_1423.jpg" class="alignnone size-full wp-image-752" /></a>
 
 Serial loader loader is also compatible with <a href="http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20151231182357&SearchText=PL2303TA+cable">PL2303TA USB TTL to RS232 Converter Serial Cable module for win XP/VISTA/7/8/8.1</a>. This cable is convenient to connect PC to Terasic/Altera boards with male GPIO pins, notably Terasic DE0-Nano. There is another, alternative cable, based on <a href="http://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20151231182718&SearchText=PL2303HX">PL2303HX chip</a> however this cable has more compatibility problems with Windows 8.x and we recommend to use cables based on PL2303TA instead.
 
@@ -242,7 +244,7 @@ A major disadvantage of loading the program through serial loader is that you ca
 
 <h2>5. Switchable clock down to less than one cycle a second</h2>
 
-Switchable clock is a feature of MIPSfpga that enables the whole new category of student labs. A student can run the processor with its usual multi megahertz frequency and then switch it to a few clocks per second and observe how it works live. A typical usage is to connect to external LEDs the CPU signals that control cache evictions or pipeline forwarding and observe the LED patterns when running different sequence of code.
+Switchable clock is a feature of MIPSfpga+ that enables the whole new category of student labs. A student can run the processor with its usual multi megahertz frequency and then switch it to a few clocks per second and observe how it works live. A typical usage is to connect to external LEDs the CPU signals that control cache evictions or pipeline forwarding and observe the LED patterns when running different sequence of code.
 
 <a href="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.html"><img src="http://silicon-russia.com/pages/2015_12_28/hierarchy_nexys4_ddr__narrow_write_support__light_sensor__serial_loader__switchable_clock.png"></a>
 
