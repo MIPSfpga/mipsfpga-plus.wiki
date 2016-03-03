@@ -216,7 +216,8 @@ No specialized software is required to send this file from PC to MIPSfpga+, user
 
 <pre>
 set a=21
-mode com%a% baud=115200 parity=n data=8 stop=1 to=off xon=off odsr=off octs=off dtr=off rts=off idsr=off type FPGA_Ram.rec >\.\COM%a%
+mode com%a% baud=115200 parity=n data=8 stop=1 to=off xon=off odsr=off octs=off dtr=off rts=off idsr=off
+type FPGA_Ram.rec >\.\COM%a%
 </pre>
 
 The same approach theoretically can be used with PC running Linux, just the commands are different (this was not tried yet):
