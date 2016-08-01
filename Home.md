@@ -1,6 +1,6 @@
 <h1>MIPSfpga+ allows loading programs via UART and has a switchable clock</h1>
 Originally published on January 1, 2016
-This revision is from February 1, 2016
+This revision is from July 31, 2016
 
 MIPSfpga+ / mipsfpga-plus / MFP is a cleaned-up and improved variant of <a href="http://www.eetimes.com/author.asp?section_id=36&doc_id=1327535">MIPSfpga</a>-based system defined in MIPSfpga Getting Started package (MFGS). The new features include:
 
@@ -41,7 +41,7 @@ There are three planned ports:
 <li><a href="http://de2.terasic.com">Terasic DE2</a> with Altera Cyclone II</li>
 </ol>
 
-The description of MIPSfpga+ starts with the description of a basic system derived from MIPSfpga Getting Started package (later called MFGS), and gradually proceeds by adding more and more components and features. The source code for MIPSfpga+ is located at <a href="http://github.com/MIPSfpga/mipsfpga-plus">http://github.com/MIPSfpga/mipsfpga-plus</a>; this code does not include any source code of MIPS microAptiv UP CPU core from MIPSfpga Getting Started package. A user of MIPSfpga+ is supposed to download Getting Started package version 1.2 from Imagination Technologies web site <a href="http://community.imgtec.com/downloads/mipsfpga-getting-started-version-1-2">http://community.imgtec.com/downloads/mipsfpga-getting-started-version-1-2</a>.
+The description of MIPSfpga+ starts with the description of a basic system derived from MIPSfpga Getting Started package (later called MFGS), and gradually proceeds by adding more and more components and features. The source code for MIPSfpga+ is located at <a href="http://github.com/MIPSfpga/mipsfpga-plus">http://github.com/MIPSfpga/mipsfpga-plus</a>; this code does not include any source code of MIPS microAptiv UP CPU core from MIPSfpga Getting Started package. A user of MIPSfpga+ is supposed to download Getting Started package version 1.3 from Imagination Technologies web site <a href="http://community.imgtec.com/downloads/mipsfpga-getting-started-v1-3">http://community.imgtec.com/downloads/mipsfpga-getting-started-v1-3</a>.
 
 After downloading both MIPSfpga from Imagination site and MIPSfpga+ from GitHub, the user is expected to install MIPSfpga under 64-bit Microsoft Windows (either Windows 7 or Windows 8) by placing MIPSfpga into directory C:\MIPSfpga and MIPSfpga+ into C:\github\mipsfpga_plus. The paths inside MIPSfpga+ synthesis and simulation scripts rely on such installation.
 
